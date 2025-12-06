@@ -1,0 +1,56 @@
+Everything will be same as _01_Introduction_to_Spring, only we will use Annotations instead of applicationContext.xml file
+
+If we have to use Annotation based configuration, we have to either use applicationContext.xml file or SpringConfigFile class
+
+1. .xml file -->
+    1. created an applicationContext.xml file in resource folder
+       in applicationContext.xml file we paste following configuration
+        <?xml version="1.0" encoding="UTF-8"?>
+        <beans xmlns="http://www.springframework.org/schema/beans"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xmlns:context="http://www.springframework.org/schema/context"
+               xsi:schemaLocation="
+                http://www.springframework.org/schema/beans
+                http://www.springframework.org/schema/beans/spring-beans.xsd
+                http://www.springframework.org/schema/context
+                http://www.springframework.org/schema/context/spring-context.xsd">
+
+            <!-- bean definitions here -->
+            <context:component-scan base-package="/beans" />        // This will be the path package for our targetted bean
+
+        </beans>
+        <context:component-scan /> => In Spring XML configuration file, it is use to instruct the Spring Framework to perform component scanning.
+                                      It scans specific packages in application's classpath for classes annotated with annotations like @Components, @Service, @Repository and @Controller. These discovered classes are then registered as spring beans, enabling automatic dependency injection and other Spring Features
+        To get this schema, go to --> https://docs.spring.io/spring-framework/docs/4.2.x/spring-framework-reference/html/xsd-configuration.html and then find 40.2.8
+    2. In Student class,
+        Use Annotation @Component before class, it is use to declare a class as Spring bean, which is a managed component in the Spring application context.
+        It helps Spring to automatically detect and manage these beans during application startup, making them available for dependency injection and other spring features
+        In short, Spring will automatically detect this as a bean class and create its object with one starting letter small i.e. student
+
+        To Add values, Use @Value annotation like @Value("value") before the declaration of variable. @Value annotation in Spring is used to inject values into Spring beans fields or methods. @Value is mostly used to inject values from external sources(e.g. properties, files or environmental variables)
+    3. In Spring Container run the method like we do for .xml file
+        Use student while invoking the object of the Student class
+
+            String config_location = "/applicationContext.xml";
+            ApplicationContext context = new ClassPathXmlApplicationContext(config_location);
+
+            Student std1 = (Student) context.getBean("student");
+            std1.display();
+
+    In this method, Spring Container will go to applicationContext.xml file, go to the path, that path will be of Student class
+    Now the values will be injected into variables as per given values
+
+    Flow Recap:
+        1. Spring reads applicationContext.xml
+        2. Scans the beans package (as per <context:component-scan>)
+        3. Finds @Component class Student
+        4. Creates a Spring bean named student
+        5. Injects values via @Value(...)
+        6. MainClass fetches the bean via context.getBean("student")
+
+    | Element                          | Use                                                |
+    | -------------------------------- | -------------------------------------------------- |
+    | `@Component`                     | Marks the class as a Spring bean                   |
+    | `@Value("...")`                  | Injects a literal value into fields                |
+    | `<context:component-scan>`       | Enables scanning for annotation-based beans        |
+    | `ClassPathXmlApplicationContext` | Loads the XML config and initializes the container |

@@ -1,0 +1,47 @@
+Everything will be same as _01_Introduction_to_Spring , only we will use java configuration file instead of applicationContext.xml file
+means POJO class Student and Spring Container MainClass will be same, we will only change configuration file here
+
+applicationContext.xml --> SpringConfigFile.java (in config folder in java package)
+
+1. When we have to use Java based configurations then we have to create SpringConfigFile.java in config folder in java package
+2. And add @Configuration annotation before the class
+    @Configuration indicates that class is spring configuration class.
+    It means that annotated java class contains beans definitions and configurations settings for the spring application context.
+    @Configuration allows us to define beans and their dependencies in a java based way instead of using XML configuration files.
+3. In Java-Based Configuration, we use methods annotated with @Bean to define bean
+4. We will create a method what will return Students and name of the method will become the name of the bean
+5. Method will create an object of Students class and using that object we will set the name, rollNo, and email
+        @Bean
+        public Students stdid1(){
+            Students std = new Students();
+            std.setName("Shikhil");
+            std.setRollNo(201);
+            std.setEmail("shikhil@gmail.com");
+            return std;
+        }
+
+        OR
+
+        @Bean (name = "studentBean1")   // if we want to create multiple beans of same class
+        public Students stdid1(){
+            Students std = new Students();
+            std.setName("Shikhil");
+            std.setRollNo(201);
+            std.setEmail("shikhil@gmail.com");
+            return std;
+        }
+        in Spring controller, Students s1 = (Students) context.getBean("studentBean1");
+
+        The method annotated with @Bean will =
+            1. It will create a new Students object
+            2. Configure the Students object, setting its properties from setters of POJO class Students
+            3. The default bean name for this method will be stdid1, which is same as method name
+            4. return the configured Student object
+
+6. We create main package in java that will contain Spring container MainClass.
+    In this class, we will call ApplicationContext with class AnnotationConfigApplicationContext(use this class for Java based Configuration)
+        ApplicationContext context = new AnnotationConfigApplicationContext(SpringConfigFile.class);
+
+        then use the method
+        Students std = (Students) context.getBean("stdid1");
+        std.display();

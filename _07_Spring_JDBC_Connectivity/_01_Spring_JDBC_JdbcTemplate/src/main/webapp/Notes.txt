@@ -1,0 +1,164 @@
+Spring JDBC Module :
+    1. We can connect spring application with data base using JDBC and for this spring framework provides one module i.e. Spring JDBC Module
+    2. Internally, Spring JDBC uses vanilla JDBC API
+    3. Spring JDBC Module provides below 3 classes for database connection and operations
+        1. DriverManagerDataSource  -> we provide configurations by using this class
+            It is an implemented class of DataSource Interface (DataSource is present in "javax.sql" package)
+            It is use for,
+                1. database configuration
+                2. loading the drivers
+                3. Creation of connection
+        2. JdbcTemplate -> we provide CRUD operations by using this class
+            It is central class in Spring-JDBC module
+            It is used to perform database operations (CRUD Operations insert, update, delete, etc)
+            Methods of JdbcTemplate
+                1. update()
+                    above method is used for insert, update and delete SQL queries
+                2. query()
+                    queryForList()  -> Use to store retrieved data in List
+                    queryForMap()   -> Use to store retrieved data in Map
+                    queryForObject()  -> Use to store retrieved data in Bean Object
+                    queryForRowset()  -> For returning a SqlRowSet (like ResultSet)
+                   Above method is for select SQL queries
+
+        3. NamedParameterJdbcTemplate
+            Extension of JdbcTemplate that allows using named parameters in SQL queries (instead of positional ?).
+            Improves readability and flexibility, especially with long or dynamic queries.
+
+        Note :
+                1. DriverManagerDataSource (connection) ---> JdbcTemplate (CRUD Operations using Positional Parameters)
+                2. DriverManagerDataSource (connection) ---> NamedParameterJdbcTemplate (CRUD Operations using Named Parameters)
+
+Steps for executing Spring JDBC Using JdbcTemplate ->
+    Step 1 -> (Adding Dependencies of Database and Creating Database)
+             1. Adding dependencies for Spring JDBC access and MySql Jdbc Driver
+                    <!--  Spring JDBC for database access  -->
+                    <dependency>
+                      <groupId>org.springframework</groupId>
+                      <artifactId>spring-jdbc</artifactId>
+                      <version>5.3.30</version> <!-- Or use the latest stable version -->
+                    </dependency>
+                    <!--  MySql JDBC driver  -->
+                    <dependency>
+                      <groupId>mysql</groupId>
+                      <artifactId>mysql-connector-java</artifactId>
+                      <version>8.0.33</version>
+                    </dependency>
+             Reload the maven project
+             2. Created Database and also created table for it
+                    CREATE DATABASE Spring_JDBC_DB;
+                    USE Spring_JDBC_DB;
+                    CREATE TABLE student(
+                        std_rollNo varchar(100),
+                        std_name varchar(100),
+                        std_marks varchar(100)
+                    );
+
+    Step 2 -> (Configuration)
+             1. Created a config package in java
+             2. Created SpringConfigFile in config package
+            Bean 1 ->
+                 3. Created a Bean that will return DriverManagerDataSource with name myDataSource (public DriverManagerDataSource myDataSource(){})
+                 4. Called a class in this bean DriverManagerDataSource with datasource (DriverManagerDataSource dataSource = new DriverManagerDataSource();)
+                 5. We know DriverManagerDataSource use for database configuration, loading the drivers and Creation of connection
+                 6. So we first loaded the driver with setDriverClassName() method, (dataSource.setDriverClassName("com.mysql.cj.jdbc.Driver");)
+                 7. Then set url with setUrl() method., (dataSource.setUrl("jdbc:mysql://localhost:3306/Spring_JDBC_DB");)
+                 8. Then set username with setUsername() method. (dataSource.setUsername("root");)
+                 9. Then set password with setPassword() method. (dataSource.setPassword("Shikhil@4");)
+                10. Returned the datasource (return datasource;)
+            BEAN 2 ->
+                11. To apply CRUD Operations on this we have to inject bean of DriverManagerDataSource into the bean of JdbcTemplate
+                12. So, Created a Bean that will return JdbcTemplate with name myJdbcTemplate (public JdbcTemplate myJdbcTemplate(){})
+                13. Called a class in this bean JdbcTemplate with jt (JdbcTemplate jt = new JdbcTemplate();)
+                14. and used setDataSource() in it to inject DriverManagerDataSource's bean i.e. datasource in it. (jt.setDataSource(myDataSource());)
+                15. Returned the jt (return jt;)
+
+
+    Step 2 -> (Spring Container)
+             1. Created main package in java
+             2. Created App file that will work as Spring Container
+             3. Created Spring container in this file (ApplicationContext context = new AnnotationConfigApplicationContext(SpringConfigFile.class);)
+             4. As we know if we have to perform CRUD operations then we have to use JdbcTemplate class,
+             5. So, called a class JdbcTemplate with name jdbcTemplate and called getBean() method using Spring Container context and passed JdbcTemplate.class class in getBeans() method. (JdbcTemplate jdbcTemplate = context.getBean(JdbcTemplate.class);)
+
+             Insert Operation ->
+                 6. Inserting values into table student, created a String with name insert_sql_query and write a sql query "INSERT INTO student VALUES (?,?,?)"; in with positional parameters (String insert_sql_query = "INSERT INTO student VALUES (?,?,?)";)
+                 7. Pushed a hardcoded values in variables that are present in database,
+                        int std_rollNo = 112;
+                        String std_name = "Shikhil Rane";
+                        float std_marks = 98.99f;
+                 8. Used an update method on jdbcTemplate to update those values using query we wrote in insert_sql_query and it will return an integer so store in integer (int count = jdbcTemplate.update(insert_sql_query, std_rollNo, std_name,std_marks);)
+                 9. So as it will return int we can check if the count increase than 0 then insertion operation will be successful otherwise it won't
+                            if (count>0){
+                                System.out.println("Insertion Success");
+                            }else {
+                                System.out.println("Insertion Failed");
+                            }
+
+             Update Operation ->
+                10. Update values into table student, created a String with name update and write a sql query "Update student SET std_marks=? Where std_rollNo=?"; in with positional parameters (String update_sql_query = "Update student SET std_marks=? Where std_rollNo=?";)
+                11. Pushed a hardcoded values in variables that need to be update in database,
+                        float std_marks = 99.99f;
+                        int std_rollNo = 112;
+                12. Used an update method on jdbcTemplate to update those values using query we wrote in update_sql_query and it will return an integer so store in integer (int count1 = jdbcTemplate.update(update_sql_query, std_marks, std_rollNo);)
+                13. So as it will return int we can check if the count increase than 0 then updation operation will be successful otherwise it won't
+                            if (count1>0){
+                                System.out.println("Updation Success");
+                            }else {
+                                System.out.println("Updation Failed");
+                            }
+
+             Deletion Operation ->
+                14. Delete values into table student, created a String with name delete and write a sql query "DELETE FROM student WHERE std_rollNo=?"; in with positional parameters (String delete_sql_query = "DELETE FROM student WHERE std_rollNo=?";)
+                15. Pushed a hardcoded values in variables that need to be delete in database,
+                    int std_rollNo = 112;
+                16. Used an update method on jdbcTemplate to delete those values using query we wrote in delete_sql_query and it will return an integer so store in integer (int count2 = jdbcTemplate.update(delete_sql_query, std_rollNo);)
+                17. So as it will return int we can check if the count increase than 0 then deletion operation will be successful otherwise it won't
+                            if (count2>0){
+                                System.out.println("deletion Success");
+                            }else {
+                                System.out.println("deletion Failed");
+                            }
+
+             Select Operation ->
+                15. Add more data in the student table to view more data from table
+                16. Created a bean class Student and created properties rollNo, name and marks
+                17. Created getter and setters for the properties
+                18. Create query to select rows from the table (String select_sql_query = "SELECT * FROM Student";)
+                19. Create a mapper package and create a StudentRowMapper class in that package
+                20. Implement RowMapper interface with StudentRowMapper and give reference of bean class in <>. (public class StudentRowMapper implements RowMapper<Student> {}) (NOTE : RowMapper used to map a row of data from a ResultSet to a Java bean object)
+                21. Override mapRow method of RowMapper that take ResultSet rs and int rowNum which can throw SQLException that return bean object std (public Student mapRow(ResultSet rs, int rowNum) throws SQLException {})
+                22. Create bean object of Student bean class (Student std = new Student();)
+                23. Set values of properties from bean class by getting type of data from ResultSet rs and give name of colum from DB.
+                        std.setRollNo(rs.getInt("std_rollNo"));
+                        std.setName(rs.getString("std_name"));
+                        std.setMarks(rs.getFloat("std_marks"));
+
+                to view all data
+                    24. Created a query that will select all the rows (String select_sql_query = "SELECT * FROM Student";)
+                    25. Created a List and give reference of bean class Student in it and used query method and passed select_sql_query and new StudentRowMapper() class to it (List<Student> std_list =  jdbcTemplate.query(select_sql_query, new StudentRowMapper());)
+                    26. Use forEach loop to it, and passed object of Student bean class std from StudentRowMapper class, (for (Student std : std_list){})
+                    27. and print all the values from the DB
+                            System.out.println("Roll Number : " + std.getRollNo());
+                            System.out.println("Name : " + std.getName());
+                            System.out.println("Marks : " + std.getMarks());
+                            System.out.println();
+
+                to view specific rows
+                    28. Created a query that will select selected the rows (String select_sql_query = "SELECT * FROM Student WHERE std_rollNo IN (?, ?)";)
+                    29. Created a List and give reference of bean class Student in it and used query method and passed select_sql_query and new StudentRowMapper() class to it and also rollNo to it (List<Student> std_list = jdbcTemplate.query(select_sql_query, new StudentRowMapper(), 1, 3);)
+                    30. Use forEach loop to it, and passed object of Student bean class std from StudentRowMapper class, (for (Student std : std_list){})
+                    31. and print all the values from the DB
+                            System.out.println("Roll Number : " + std.getRollNo());
+                            System.out.println("Name : " + std.getName());
+                            System.out.println("Marks : " + std.getMarks());
+                            System.out.println();
+
+                to view single row
+                    32. Stored a roll number that need to be viewed (int std_rollNo = 4;)
+                    33. Created a query that will select the specific row ("SELECT * FROM Student WHERE std_rollNo=?";)
+                    34. Created a object of Student bean class and used queryForObject method and passed select_sql_query1 and new StudentRowMapper() class to it and passed std_rollNo to it (Student std =  jdbcTemplate.queryForObject(select_sql_query1, new StudentRowMapper(), std_rollNo);)
+                    35. And printed values from std
+                            System.out.println("Roll Number : " + std.getRollNo());
+                            System.out.println("Name : " + std.getName());
+                            System.out.println("Marks : " + std.getMarks());

@@ -1,0 +1,106 @@
+XML based Spring Container ->
+
+Flow of the Program in this project
+    1. Created a beans folder in java folder
+    2. Creation of POJO class : Created a POJO class Students in it. and defined name, rollNo and email in it and used getter setters for them
+    3. Creation of Configuration file : Created applicationContext.xml (standard name) file in resources folder (it will provide instructions to Spring container)
+    4. Add spring configuration file xml schema, to get this go to, https://docs.spring.io/spring-framework/docs/4.2.x/spring-framework-reference/html/xsd-configuration.html
+        1.
+       <?xml version="1.0" encoding="UTF-8"?>
+       <beans xmlns="http://www.springframework.org/schema/beans"   // NOTE : if these line are red then, Go to the red line, press opt + Enter, Choose "Fetch external resource"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="
+               http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+           <!-- bean definitions here -->
+
+       </beans>
+       Copy this code to applicationContext.xml (if we are using .xml file to configure then use this way).
+       By this configuration we ar telling spring container that you have to create an object of my bean i.e. of Student class, The object created by this configuration will be a bean object
+       2.
+       so to create a bean object add
+        <bean class="beans.Student" id="stdId"> // create an object of beans.Student and the name of that object will be stdId
+
+        </bean>>
+        in the configuration file, where class = package+filename and id = name of the bean object.
+       3.
+       Now, add values from POJO class to the bean in applicationContext.xml file
+        <bean class="beans.Student" id="stdId">
+            <property name="name" value="SKR" />
+            <property name="rollNo" value="101" />
+            <property name="email" value="skr@gmail.com" />
+        </bean>
+
+    4. Add JAR files to Spring project
+        REMEMBER : When we create Maven Project we provide dependencies through which JAR files downloaded automatically. We dont need to download them manually like in normal prjct
+        Add following dependencies to pom.xml
+                <dependency>
+                  <groupId>junit</groupId>
+                  <artifactId>junit</artifactId>
+                  <version>3.8.1</version>
+                  <scope>test</scope>
+                </dependency>
+
+                <!-- Spring Context (Core Spring Framework) -->
+                <dependency>
+                  <groupId>org.springframework</groupId>
+                  <artifactId>spring-context</artifactId>
+                  <version>5.3.29</version>
+                </dependency>
+
+                <!-- Spring Beans -->
+                <dependency>
+                  <groupId>org.springframework</groupId>
+                  <artifactId>spring-beans</artifactId>
+                  <version>5.3.29</version>
+                </dependency>
+
+                <!-- Spring Core -->
+                <dependency>
+                  <groupId>org.springframework</groupId>
+                  <artifactId>spring-core</artifactId>
+                  <version>5.3.29</version>
+                </dependency>
+
+                <!-- Spring AOP (if you plan to use aspect-oriented programming) -->
+                <dependency>
+                  <groupId>org.springframework</groupId>
+                  <artifactId>spring-aop</artifactId>
+                  <version>5.3.29</version>
+                </dependency>
+
+                <!-- Optional: For XML configuration support -->
+                <dependency>
+                  <groupId>org.springframework</groupId>
+                  <artifactId>spring-web</artifactId>
+                  <version>5.3.29</version>
+                </dependency>
+        now reload the maven project
+        What Each Dependency Does:
+            | Dependency       | Purpose                                                                                     |
+            | ---------------- | ------------------------------------------------------------------------------------------- |
+            | `spring-context` | Core Spring features – required for using ApplicationContext                                |
+            | `spring-beans`   | Enables creation, configuration, and management of beans                                    |
+            | `spring-core`    | Contains core utilities (like the IoC container)                                            |
+            | `spring-aop`     | Supports AOP (aspect-oriented programming) in Spring                                        |
+            | `spring-web`     | Enables use of Spring’s Web features (Servlet, REST, etc.) – also helps resolve XML schemas |
+            | `junit`          | Testing framework (used only during test phase)                                             |
+
+    5. create a main folder for Spring container and create MainClass, call the main method in it.
+    6. in main method, call ApplicationContext interface and pass the path of the applicationContext.xml file in ClassPathXmlApplicationContext().
+            String config_location = "/applicationContext.xml";
+            ApplicationContext context = new ClassPathXmlApplicationContext(config_location);
+            // From this line our spring container will be started and the instructions we provided in applicationContext.xml will be executed by Spring container
+            // Means it will create an object of student and will inject the values in that object
+    7. To check if our Spring Container is working properly or not, we will add display method in Student POJO class
+            public void display(){
+                System.out.println("Name : " + name);
+                System.out.println("Roll Number : " + rollNo);
+                System.out.println("Email ID : " + email);
+            }
+          This will return name, rollNO, and email
+          Now, In Spring Container class we will Instantiate the Student class by using object made by Spring container. So,
+            Student std1 = (Student) context.getBean("stdId");
+            std1.display();
+    8. It means Spring Container read the Configuration file (applicationContext.xml) in which we have said make an object of POJO class (Student class) and set given values in it. and then we have accessed the values by using .getBean() method, but it will return value in object so we have type casted it in Student. and then we have used it
+    9. Result -> here, MainClass get properties from Student class and Data from config class and then showed the result.

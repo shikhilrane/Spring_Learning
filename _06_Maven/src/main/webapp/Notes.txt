@@ -1,0 +1,31 @@
+Maven ->
+    1. Maven is a build tool which automates everything related to the building of Java Project
+    2. Maven was developed by Jason Van Zyl in 2004 (Apache Software Foundation)
+    3. Phases of build :
+        1. Clean    -> Removes any previously generated build artifacts, ensuring a fresh start
+        2. Compile  -> Java file to Class file
+        3. Test     -> executes automated test to ensure code behaves as expected and meet specified requirements
+        4. Package  -> Combine compile classes, required resources like config files or static assests in distributable unit.
+                       Common types of packages include JAR(JavaARchive) and WAR(WebARchive) files for web apps
+        5. Install  -> install packages artifacts in local repos. making them available  for use by other projects on same machine
+        6. Deploy   -> Transfers packaged artifacts to remove environment, such as server or production envt, for deployment for deployment and execution
+
+    4. Responsibilities of Maven :
+        1. Create project structure
+        2. Download the required dependencies (JAR)
+        3. Prepare the documentation
+        4. Compiles the source code
+        5. Starts or Stops the server
+        6. Packaging the project in JAR or WAR or EAR file
+
+    5. Working of Maven  :
+        Maven automates the compile, test, deploy, documentation, etc.
+        There is a important file in maven project, that is pom.xml (Project Object Model)
+            This pom.xml contains configurations like build,dependencies, profile, etc.
+            maven read for dependencies in configuration in pom.xml, and download that JAR file according to dependencies from internet from online repository.
+            after downloading those JAR files, it store it first in local repository in folder .m2
+            and then use it for project
+            if in future we need those dependencies then it will look in local folder if it found in local repo then it will use directly in project otherwise download it
+
+    6. Creation of Maven project :
+        when creating, it asks for archetype, means which type of project you want to create, quick start or webapp

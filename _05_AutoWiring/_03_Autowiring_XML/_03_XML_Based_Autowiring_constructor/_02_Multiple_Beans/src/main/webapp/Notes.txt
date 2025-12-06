@@ -1,0 +1,29 @@
+Step 1 -> Creation of beans
+    1. Created beans package in java package
+    2. Created a POJO class Student and defined properties name, rollNo and address
+        where, name is String and rollNo is int
+                but address is the class Address, whose properties will be injected in the Student's object
+        and used constructor method, and passed all properties to the constructors
+        Then created a display method, which will display the data on the screen
+    3. Created a POJO class Address and defined properties houseNo, city and pincode
+        and used constructor method, and passed all properties to the constructors
+        and called toString method in it, it will provide values of properties to the next bean object
+
+Step 2 -> Configuration
+    1. Created an applicationContext.xml file and pushed schema in it like we do for .xml based configuration project
+    2. created a bean for Student class and passed class name and id for the bean
+       then pushed properties in it
+       for name and rollNo we set name and value with proper indexing according to we passed this in constructor calling
+       but for address, we passed autowire keyword in bean tag and set it constructor,
+    3. 3. Created 2 beans for Address class
+       bean 1 - in bean tag gave class name and id for the bean, also autowire-candidate="false" => it is use to omit the bean object when there are multiple bean objects of single class. So Spring will omit this bean
+       then added properties to it
+       bean 2 - in bean tag gave class name and id for the bean, Spring will select this bean for injection because other beans are marked false as autowire-candidate
+       then added properties to it
+    Now, we have provided configurations and now Spring container will handle the injection
+
+Step 3 -> Spring Container
+    1. Created a main package in java package and created MainClass in it
+    2. in the MainClass, called ApplicationContext interface for ClassPathXmlApplicationContext class and passed path of our applicationContext.xml file
+    3. Created an object of student class and used getBeans() method for it and passed name of the Student bean class also typecasted it to Student bcoz it give output in Object.
+    4. Called display method

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean class="beans.Address" id="addr1" autowire-candidate="false">
+        <property name="houseNo" value="102" />
+        <property name="city" value="Pune" />
+        <property name="pincode" value="123456" />
+    </bean>
+
+    <bean class="beans.Address" id="addr2">
+        <property name="houseNo" value="202" />
+        <property name="city" value="Gurugram" />
+        <property name="pincode" value="444444" />
+    </bean>
+
+    <bean class="beans.Subjects" id="sub">
+        <property name="subjects">
+            <list>
+                <value>Java</value>
+                <value>Python</value>
+                <value>CPP</value>
+            </list>
+        </property>
+    </bean>
+
+
+    <bean class="beans.Student" id="stdId" autowire="byType">
+        <property name="name" value="SKR" />
+        <property name="rollNo" value="101" />
+    </bean>
+
+</beans>

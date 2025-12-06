@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean class="beans.Address" id="addr1" autowire-candidate="false">
+        <constructor-arg value="404" />
+        <constructor-arg value="Kolkata" />
+        <constructor-arg value="554433" />
+    </bean>
+
+    <bean class="beans.Address" id="addr2">
+        <constructor-arg value="505" />
+        <constructor-arg value="Delhi" />
+        <constructor-arg value="223321" />
+    </bean>
+
+    <bean class="beans.Student" id="stdId" autowire="constructor">
+        <constructor-arg value="S K Rane" index="0" />
+        <constructor-arg value="222" index="1" />
+    </bean>
+
+</beans>

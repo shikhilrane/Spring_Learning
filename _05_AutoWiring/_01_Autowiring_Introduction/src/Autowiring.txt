@@ -1,0 +1,7 @@
+Autowiring : (Automatic DI)
+    1. In DI, we have to manually configure the injection through XML or Java Class, but by using Autowiring, one bean can be injected into another bean automatically
+    2. It is a feature of Spring, by which we can achieve "DI Automatically". (Automatically injecting one bean object to another bean object)
+    3. Auto = Automatically, Wiring = Linking of objects to fulfill dependencies
+    4. Autowiring can be achieved by,
+        1. Annotation Based Autowiring (This is widely used)
+        2. XML Based autowiring

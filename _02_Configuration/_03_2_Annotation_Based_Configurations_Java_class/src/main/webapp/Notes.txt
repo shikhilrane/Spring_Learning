@@ -1,0 +1,14 @@
+1. POJO class will be same last Project
+2. As this is a Java based configuration way, we have to create SpringConfigFile in config folder
+    Add @Configuration annotation in it, It is stereotypical notation as it container many other notations in it like @Service, @Component, @Repository, @Controller
+    Then use,
+        // @ComponentScan("beans")                  // Clean and simple when scanning one package
+        // @ComponentScan({"beans"})                // Alternative array syntax (useful if you're dynamically adding packages)
+        @ComponentScan(basePackages = {"beans"})    // use to instruct the spring framework to perform component scanning and then register them as spring beans
+    Any of the following Annotation
+    @ComponentScan tells Spring to look in a specific package to find classes annotated with @Component, @Service, etc., and automatically create their objects (beans).
+3. GO to main class
+        ApplicationContext context = new AnnotationConfigApplicationContext(SpringConfigFile.class);
+
+        Student std1 = (Student) context.getBean("student");
+        std1.display();

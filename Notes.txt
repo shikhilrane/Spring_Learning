@@ -1,0 +1,12 @@
+1. Introduction to spring
+    1. Spring is a framework for java to build stand-alone application as well as Enterprise applications.
+    2. Responsibilities of Spring Container -
+        -> Use to manage bean objects (Creation, Initialize, and Destroy bean objects)
+        -> Manage Bean Lifecycle
+        -> Dependency Injection
+        -> Spring supports AOP through Spring Container
+        -> Use to manage Transaction Management
+        -> Internationalisation Support (I18N)
+        -> Integration of Framework and DB framework Integration
+    3. Working of Spring Container ->
+        Creating bean class -> Configuration (XML or Java Based Configuration or Annotation) -> in Spring Container
